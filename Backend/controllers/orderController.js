@@ -1,8 +1,15 @@
 import orderModel from "../models/orderModel.js";
 import userModel from "../models/userModel.js"
-import Stripe from 'stripe'
+// import Stripe from 'stripe';
+// const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+import dotenv from 'dotenv';
+dotenv.config(); // Load .env
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+import Stripe from 'stripe';
+
+console.log("✅ Stripe Key:", process.env.STRIPE_SECRET_KEY); // Debug log
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
 
 // Placing user order
 const placeOrder = async (req,res) => {
